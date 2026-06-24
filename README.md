@@ -19,25 +19,14 @@ Fused reading methods from Keshav three-pass, AIPOCH figure-first & methods-reve
 
 ## Install
 
-### skillscreate-workplace dev (recommended — symlink)
-
-```bash
-bash /path/to/skillscreate-workplace/scripts/link-skills.sh aiforbio-paper-reading
-```
-
-Links into `~/.cursor/skills`, `~/.codex/skills`, and `~/.lightest/skills`.
-
-### git clone
-
 ```bash
 git clone https://github.com/Iayce/aiforbio-paper-reading.git ~/.cursor/skills/aiforbio-paper-reading
 ```
 
-Or manual symlink:
+Or symlink a local checkout:
 
 ```bash
-ln -s /path/to/skillscreate-workplace/paper-read-recording/aiforbio-paper-reading \
-  ~/.cursor/skills/aiforbio-paper-reading
+ln -s /path/to/aiforbio-paper-reading ~/.cursor/skills/aiforbio-paper-reading
 ```
 
 ### Prerequisites (user-side)

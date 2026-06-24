@@ -145,8 +145,6 @@ aiforbio-paper-reading  →  <文献目录>/<论文名>/{ModelName}record.md
 
 触发本 skill 前请确认 `full.md` 与 `images/` 已就绪；若用户只有 PDF/链接，**先提醒并调用 `paperdown2md`**，不要在本 skill 内重复实现下载或 MinerU 转换。
 
-本仓库与 `paperdown2md` 均位于 `skillscreate-workplace`；安装到各 Agent 时运行 `bash scripts/link-skills.sh` 软链接到 `~/.cursor/skills`、`~/.codex/skills`、`~/.lightest/skills`（无需每次 git pull 后手动复制）。
-
 ## 完成自检
 
 - [ ] `record.md` 位于**当前论文文件夹**

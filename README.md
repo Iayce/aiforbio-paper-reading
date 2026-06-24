@@ -19,31 +19,50 @@ Fused reading methods from Keshav three-pass, AIPOCH figure-first & methods-reve
 
 ## Install
 
-### Cursor (recommended)
+### skillscreate-workplace dev (recommended — symlink)
+
+```bash
+bash /path/to/skillscreate-workplace/scripts/link-skills.sh aiforbio-paper-reading
+```
+
+Links into `~/.cursor/skills`, `~/.codex/skills`, and `~/.lightest/skills`.
+
+### git clone
 
 ```bash
 git clone https://github.com/Iayce/aiforbio-paper-reading.git ~/.cursor/skills/aiforbio-paper-reading
 ```
 
-Or symlink a local checkout:
+Or manual symlink:
 
 ```bash
-ln -s /path/to/aiforbio-paper-reading ~/.cursor/skills/aiforbio-paper-reading
+ln -s /path/to/skillscreate-workplace/paper-read-recording/aiforbio-paper-reading \
+  ~/.cursor/skills/aiforbio-paper-reading
 ```
 
-### Prerequisites (user-side, before invoking this skill)
+### Prerequisites (user-side)
 
 | Input | Notes |
 |-------|-------|
-| `full.md` | Paper body already converted (e.g. via [paperdown2md](https://github.com/Iayce/paperdown2md) / MinerU) |
+| `full.md` | Paper body already converted — **recommended upstream**: [paperdown2md](https://github.com/Iayce/paperdown2md) (`PDF` + `full.md` + `images/` per folder) |
 | `images/` | Relative image paths as in `full.md` |
 | Code (optional) | Repo or scripts in the paper folder |
 
 This skill does **not** convert PDFs (`mineru` / `pdf`) or run formal peer review (`peer-review`).
 
-## Usage
+## Pipeline with paperdown2md (recommended)
 
-Place converted Markdown in a paper folder, then ask the agent, for example:
+```bash
+# 1) Download + MinerU → full.md + images/
+bash ~/.cursor/skills/paperdown2md/scripts/run.sh -o "./papers" --name "HE2RNA" "<arxiv-or-doi>"
+
+# 2) Deep reading record (agent invokes this skill)
+# → ./papers/HE2RNA/HE2RNArecord.md
+```
+
+If the user only has a PDF or URL, **invoke `paperdown2md` first**, then this skill.
+
+## Usage
 
 ```
 这篇论文目录里已有 full.md 和 images，请按 AI for Bio 规范写 HE2RNArecord.md
@@ -68,8 +87,8 @@ evals/evals.json                  # Evaluation prompts
 
 ## Related skills
 
-- [paperdown2md](https://github.com/Iayce/paperdown2md) — download PDF → `full.md` + `images/`
-- `mineru` / `pdf` — PDF to Markdown
+- **[paperdown2md](https://github.com/Iayce/paperdown2md)** — **upstream**: download PDF → `full.md` + `images/` (use before this skill when input is not Markdown yet)
+- `mineru` / `pdf` — PDF to Markdown only (no download pipeline)
 - `peer-review` — formal manuscript review
 - `lightread-cli` — literature search & metadata
 

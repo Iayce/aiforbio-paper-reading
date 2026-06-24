@@ -125,10 +125,27 @@ description: 系统化阅读 AI for Bio / Medical 领域论文并生成结构化
 
 | 场景 | Skill |
 |------|--------|
-| 目录仅有 PDF | `mineru` 或 `pdf` 先转 Markdown |
+| 目录仅有 PDF / 需先下载并转 Markdown | **`paperdown2md`**（推荐一条龙：`PDF` + `full.md` + `images/`）→ 再本 skill 写 record |
+| 目录仅有 PDF、已有 PDF 不需下载 | `mineru` 或 `pdf` 先转 Markdown |
 | 正式审稿意见 | `peer-review` |
 | 从表格/图中抠数值 | `xlsx` / `scientific-data-extraction` |
 | 学术搜索与引用格式 | `lightread-cli` |
+
+## 与 paperdown2md 联动（推荐流水线）
+
+**上游**：[`paperdown2md`](https://github.com/Iayce/paperdown2md) 把 arXiv/DOI/链接 → 论文目录下的 `full.md` + `images/`（+ 可选 `.pdf`、代码）。
+
+**本 skill（下游）**：在同一论文目录写 `{ModelName}record.md` 精读笔记。
+
+```
+paperdown2md  -o <文献目录> "<标识>"
+       ↓  产出 <文献目录>/<论文名>/{pdf, full.md, images/}
+aiforbio-paper-reading  →  <文献目录>/<论文名>/{ModelName}record.md
+```
+
+触发本 skill 前请确认 `full.md` 与 `images/` 已就绪；若用户只有 PDF/链接，**先提醒并调用 `paperdown2md`**，不要在本 skill 内重复实现下载或 MinerU 转换。
+
+本仓库与 `paperdown2md` 均位于 `skillscreate-workplace`；安装到各 Agent 时运行 `bash scripts/link-skills.sh` 软链接到 `~/.cursor/skills`、`~/.codex/skills`、`~/.lightest/skills`（无需每次 git pull 后手动复制）。
 
 ## 完成自检
 

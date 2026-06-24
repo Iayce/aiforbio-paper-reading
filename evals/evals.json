@@ -1,0 +1,23 @@
+{
+  "skill_name": "aiforbio-paper-reading",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "文献收集/AnewOmni.pdf-9ee4f6f0-29ae-428b-b98d-d6dd9d90173d 里已经有 full.md 和 images，请按 AI for Bio 阅读规范写 AnewOmnirecord.md",
+      "expected_output": "在 AnewOmni 论文目录下生成 AnewOmnirecord.md，含模型类章节、架构图相对路径引用、KRAS/PCSK9 等生物医学背景解释、§2.2 关键公式符号表与逐步推导、§5 具体样本数据流（含 shape 追踪）",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "帮我精读 scPertBench 那篇 benchmark 论文，Markdown 在文献收集对应文件夹，要做数据集阅读记录",
+      "expected_output": "判定为数据类论文，生成 scPertBenchrecord.md，含数据集参数表、质控与基准测试结果、§5 单样本进入 benchmark 的数据流实例",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "这篇 HE2RNA 的 full.md 读一下，重点讲清楚病理切片到基因表达的生物学假设",
+      "expected_output": "HE2RNArecord.md 中 §1 与 §2 详细解释组织学-转录组对应与临床意义，§2.2 对核心公式做逐符号解释与推导，§5 给出一张病理切片的具体推理数据流",
+      "files": []
+    }
+  ]
+}
